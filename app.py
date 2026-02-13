@@ -2,6 +2,8 @@ import streamlit as st
 import os
 import re
 import shutil
+from dotenv import load_dotenv
+load_dotenv()
 import zipfile
 import smtplib
 from email.message import EmailMessage
@@ -9,7 +11,7 @@ from helper import download_video, process_audio
 
 def send_mail(receiver_email, zip_path):
     sender_email="nj323875@gmail.com"
-    sender_password='hqxx ckup ncbn qrka'
+    sender_password=os.getenv('APP_PASSWORD')
 
     msg = EmailMessage()
     msg['From']=sender_email
@@ -33,6 +35,11 @@ def check_email(email):
     return re.match(pattern, email)
 
 st.title('Youtube mashup generator')
+
+singer = st.text_input('Singer name')
+num_videos = st.number_input('Number of videos', min_value=1, step=1)
+duration = st.number_input('Duration of each video', min_value=2, step=1)
+email = st.text_input('Email ID')
 
 if st.button('Submit'):
     if not singer:
